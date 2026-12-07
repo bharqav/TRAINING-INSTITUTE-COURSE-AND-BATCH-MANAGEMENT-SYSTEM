@@ -130,6 +130,10 @@ Run `mvn test` in `backend` and `npm run build` in `frontend`. The backend integ
 
 The [project report PDF](latex-report/main.pdf) includes architecture, database design, testing, screenshots and the evaluation rubric. Its editable LaTeX source and image assets are alongside it in `latex-report/`.
 
+## Deployment
+
+The Angular project includes a Vercel configuration for building the frontend and serving its routes. A functioning hosted application also requires a separately hosted Spring Boot service and MySQL database: configure Vercel to forward `/api/*` requests to that service. No hosted demo is currently configured. The API has no authentication, so it requires an appropriate access-control design before it is exposed publicly; use fictional records for any demonstration.
+
 ## Project structure
 
 ```text

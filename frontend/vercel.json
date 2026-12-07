@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "angular",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/frontend/browser",
+  "rewrites": [
+    { "source": "/courses", "destination": "/index.html" },
+    { "source": "/trainers", "destination": "/index.html" },
+    { "source": "/students", "destination": "/index.html" },
+    { "source": "/batches", "destination": "/index.html" },
+    { "source": "/enrolments", "destination": "/index.html" }
+  ]
+}
