@@ -132,7 +132,7 @@ The [project report PDF](latex-report/main.pdf) includes architecture, database 
 
 ## Deployment
 
-The Angular project includes a Vercel configuration for building the frontend and serving its routes. A functioning hosted application also requires a separately hosted Spring Boot service and MySQL database: configure Vercel to forward `/api/*` requests to that service. No hosted demo is currently configured. The API has no authentication, so it requires an appropriate access-control design before it is exposed publicly; use fictional records for any demonstration.
+The [live demonstration](https://training-institute-manager.vercel.app/) runs the Angular frontend on Vercel, the Spring Boot API on Render, and MySQL on Filess. Vercel forwards `/api/*` requests to the API. Free hosting can take over a minute to wake after inactivity. The public API has no authentication: anyone can view or change the shared records, so use fictional data only.
 
 ## Project structure
 
@@ -147,4 +147,4 @@ latex-report/   Report source, assets and compiled PDF
 
 ## Scope
 
-This is an academic project. Authentication, payment processing, hosted infrastructure and a production security model are not included. Run it on a trusted local development environment; do not expose real personal information or credentials. The calendar download is a local file and does not connect to a calendar provider.
+This is an academic project. Authentication, payment processing and a production security model are not included. Do not expose real personal information or credentials. The calendar download is a local file and does not connect to a calendar provider.
