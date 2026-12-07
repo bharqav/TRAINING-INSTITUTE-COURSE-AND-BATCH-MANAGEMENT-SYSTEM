@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/frontend/browser",
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://training-institute-api-83e1.onrender.com/api/:path*" },
     { "source": "/courses", "destination": "/index.html" },
     { "source": "/trainers", "destination": "/index.html" },
     { "source": "/students", "destination": "/index.html" },
