@@ -4,4 +4,4 @@ This folder contains the editable report (`main.tex`), its compiled PDF, and the
 
 Compile with Tectonic by running `tectonic main.tex` in this folder. Alternatively, use XeLaTeX and compile twice to update the table of contents. For Overleaf, upload this folder's contents and select XeLaTeX as the compiler.
 
-Before submitting, complete the test execution record from verified results. The report describes the application and evidence available when it was prepared.
+The report describes the application and evidence available when it was prepared. Update it if the implementation or deployment changes.
