@@ -81,7 +81,6 @@ Implementation: Angular 20, Bootstrap and TypeScript provide the frontend; Java 
 \item Figure 4.1 -- Entity relationships and attributes
 \item Figure 5.1 -- Enrolment request flow
 \item Figures 11.2--11.10 -- Dashboard, CRUD, API, database, roster and validation evidence
-\item Appendix B -- CSV export and calendar download evidence
 \end{itemize}
 
 \clearpage\pagenumbering{arabic}
@@ -1519,28 +1518,4 @@ Hosted Architecture & Angular on Vercel; Java Spring Boot on Render; MySQL on Fi
 \noindent\textbf{Live Demonstration}\\
 {\small\url{https://training-institute-manager.vercel.app/}}\par
 
-\chapter*{Appendix B -- Evaluation Criteria}\addcontentsline{toc}{chapter}{Appendix B -- Evaluation Criteria}
-
-The following table maps the assessment criteria to the implemented features and supporting evidence. Marks are awarded by the evaluator.\par
-
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}}\toprule
-\textbf{No.} & \textbf{Evaluation criterion} & \textbf{Marks} & \textbf{Project evidence} \\
-\midrule
-1 & All entities are implemented with CRUD operations as expected. & 10 & Course, Trainer, Student, Batch and Enrolment are implemented. See the endpoint matrix, test scenarios and operation screenshots; deletion may be restricted or handled by status where dependencies exist. \\
-2 & Validation is performed at form level. & 5 & Angular forms validate required fields and relevant formats and ranges. See Chapter 6 and the validation screenshots. \\
-3 & Angular frontend is integrated with the backend. & 5 & Angular HttpClient services call the Spring Boot REST API. See Chapter 6 and the API and interface evidence. \\
-4 & Routing is used. & 5 & Angular Router supports dashboard and section navigation. See the frontend design chapter. \\
-5 & Additional features beyond those specified, such as Google API, payment API or other features. & 5 & Filtered CSV export and batch calendar-file download provide additional functionality. The project also supports daily attendance and roster information. The evaluator determines the marks; Google and payment APIs are not implemented. \\
-\midrule
- & \textbf{Total} & \textbf{30} & \\
-\bottomrule\end{longtable}
-
-\section*{Additional feature evidence}
-The CSV export downloads the currently filtered entity list, including field headings, with spreadsheet formula prefixes escaped. The calendar download creates an all-day event covering the selected batch's start and end dates; it can be imported into a compatible calendar application. These functions use existing persisted records and do not require an external API. Screenshots and browser-test results are included in the submission package.\par
-
-\begin{center}\includegraphics[width=0.9\textwidth]{assets/rubric-csv.png}\\[4pt]Filtered course list and CSV export\end{center}
-\begin{center}\includegraphics[width=0.9\textwidth]{assets/rubric-calendar.png}\\[4pt]Batch roster and calendar download\end{center}
-
 \end{document}
-
-
