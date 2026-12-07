@@ -1,0 +1,38 @@
+import { Component, OnInit } from '@angular/core'; import { CommonModule } from '@angular/common'; import { FormsModule } from '@angular/forms'; import { ApiService } from './api.service'; import { Entity, Field, Resource, DataStore } from './models'; import { NavigationComponent } from './navigation.component'; import { RecordTableComponent } from './record-table.component'; import { RecordFormComponent } from './record-form.component'; import { ConfirmComponent } from './confirm.component'; import { StatusComponent } from './status.component'; import { Router, RouterOutlet, NavigationEnd } from '@angular/router'; import { filter } from 'rxjs/operators';
+import { downloadFile, makeBatchCalendar, makeCsv } from './export-utils';
+type Row = Entity;
+@Component({selector:'app-root',imports:[CommonModule,FormsModule,RouterOutlet,NavigationComponent,RecordTableComponent,RecordFormComponent,ConfirmComponent,StatusComponent],templateUrl:'./app.html',styleUrls:['./app.css','./refinement.css']})
+export class App implements OnInit {
+ resources=['dashboard','courses','trainers','students','batches','enrolments']; current='dashboard'; data:DataStore={}; loading=true;error='';notice='';search='';editing=false;detail:Row|null=null;form:Row={};attendanceDate='';attendanceStatus='Present'; pendingDelete:Row|null=null;
+ configs:Record<string,Field[]>={
+ courses:[{key:'courseCode',label:'Course code',required:true},{key:'title',label:'Title',required:true},{key:'category',label:'Category',required:true},{key:'durationHours',label:'Duration (hours)',type:'number',required:true},{key:'fee',label:'Fee (₹)',type:'number',required:true},{key:'description',label:'Description',type:'textarea'},{key:'active',label:'Status',type:'boolean'}],
+ trainers:[{key:'trainerCode',label:'Trainer code',required:true},{key:'fullName',label:'Full name',required:true},{key:'email',label:'Email',type:'email',required:true},{key:'phone',label:'Phone',type:'tel',required:true},{key:'expertise',label:'Expertise'},{key:'active',label:'Status',type:'boolean'}],
+ students:[{key:'studentCode',label:'Student code',required:true},{key:'fullName',label:'Full name',required:true},{key:'email',label:'Email',type:'email',required:true},{key:'phone',label:'Phone',type:'tel',required:true},{key:'qualification',label:'Qualification'},{key:'registrationDate',label:'Registration date',type:'date',required:true},{key:'status',label:'Status',options:['Active','Inactive'],required:true}],
+ batches:[{key:'batchCode',label:'Batch code',required:true},{key:'course',label:'Course',ref:'courses',required:true},{key:'trainer',label:'Trainer',ref:'trainers',required:true},{key:'startDate',label:'Start date',type:'date',required:true},{key:'endDate',label:'End date',type:'date',required:true},{key:'mode',label:'Mode',options:['Classroom','Online','Hybrid'],required:true},{key:'capacity',label:'Capacity',type:'number',required:true},{key:'status',label:'Status',options:['Scheduled','Running','Completed','Cancelled'],required:true}],
+ enrolments:[{key:'student',label:'Student',ref:'students',required:true},{key:'batch',label:'Batch',ref:'batches',required:true},{key:'enrolmentDate',label:'Enrolment date',type:'date',required:true},{key:'status',label:'Status',options:['Enrolled','Waitlisted','Completed','Withdrawn'],required:true},{key:'remarks',label:'Remarks',type:'textarea'}]};
+ constructor(private api:ApiService,private router:Router){}
+ ngOnInit(){this.route();this.router.events.pipe(filter(e=>e instanceof NavigationEnd)).subscribe(()=>this.route());this.refresh();}
+ route(){const page=location.pathname.split('/')[1]||'dashboard';const next=this.resources.includes(page)?page:'dashboard';if(next!==this.current){this.current=next;this.editing=false;this.detail=null;this.search='';}}
+ go(name:string){this.router.navigateByUrl(name==='dashboard'?'/':'/'+name);this.current=name;this.editing=false;this.detail=null;this.search='';}
+ refresh(){this.loading=true;let left=5;this.resources.slice(1).forEach(r=>this.api.list(r as Resource).subscribe({next:v=>{this.data[r as Resource]=v;if(!--left)this.loading=false},error:e=>{this.error=e.error?.error||'Cannot connect to the API. Start the backend and check the database.';if(!--left)this.loading=false}}));}
+ get rows(){return (this.data[this.current as Resource]||[]).filter(r=>JSON.stringify(r).toLowerCase().includes(this.search.toLowerCase()));}
+ get fields(){return this.configs[this.current]||[]}
+ get activeCourses(){return (this.data['courses']||[]).filter(c=>c['active']).length}
+ get runningBatches(){return (this.data['batches']||[]).filter(b=>b['status']==='Running').length}
+ get activeEnrolments(){return (this.data['enrolments']||[]).filter(e=>e['status']==='Enrolled').length}
+ label=(row:Row|null|undefined):string=>{return row?(row['title']||row['fullName']||row['batchCode']||row['courseCode']||('#'+row['id'])):'';}
+ value=(row:Row,f:Field)=>{let v=row[f.key];return f.ref?this.label(v):typeof v==='boolean'?(v?'Active':'Inactive'):(v??'—');}
+ count=(b:Row)=>{return (this.data['enrolments']||[]).filter(e=>e.batch?.id===b.id&&e.status==='Enrolled').length;}
+ add(){this.error='';this.detail=null;this.form={active:true,status:this.current==='students'?'Active':this.current==='batches'?'Scheduled':'Enrolled',registrationDate:this.today(),enrolmentDate:this.today(),attendance:'[]',mode:'Classroom'};this.editing=true;}
+ edit(r:Row){this.error='';this.detail=null;this.form=JSON.parse(JSON.stringify(r));for(const f of this.fields)if(f.ref)this.form[f.key]=this.form[f.key]?.id;this.editing=true;}
+ today(){return new Date().toLocaleDateString('en-CA');}
+ save(){this.error='';let body:Row={};for(const f of this.fields)body[f.key]=f.ref?{id:Number(this.form[f.key])}:this.form[f.key];if(this.form['id'])body['id']=this.form['id'];if(this.current==='enrolments')body['attendance']=this.form['attendance']||'[]';let req=body['id']?this.api.update(this.current as Resource,body['id'],body):this.api.create(this.current as Resource,body);req.subscribe({next:()=>{this.editing=false;this.notice='Changes saved.';this.refresh()},error:e=>this.error=e.error?.error||'Could not save this record.'});}
+ remove(r:Row){this.pendingDelete=r;} confirmDelete(){const r=this.pendingDelete;if(!r?.id)return;this.pendingDelete=null;this.api.delete(this.current as Resource,r.id).subscribe({next:()=>{this.detail=null;this.notice='Record deleted.';this.refresh()},error:e=>this.error=e.error?.error||'Could not delete this record.'});}
+ attendance(r:Row):Row[]{try{return JSON.parse(r['attendance']||'[]')}catch{return []}}
+ mark(r:Row){if(!this.attendanceDate){this.error='Choose an attendance date.';return;}if(!r.id)return;let records=this.attendance(r).filter(x=>x['date']!==this.attendanceDate);records.push({date:this.attendanceDate,status:this.attendanceStatus});let body={...r,attendance:JSON.stringify(records.sort((a,b)=>a['date'].localeCompare(b['date'])))};this.api.update('enrolments',r.id,body).subscribe({next:v=>{this.detail=v;this.error='';this.notice='Attendance saved.';this.refresh()},error:e=>this.error=e.error?.error||'Could not save attendance.'});}
+ roster(b:Row){return (this.data['enrolments']||[]).filter(e=>e.batch?.id===b.id);}
+ exportCsv(){downloadFile(`${this.current}.csv`,makeCsv(this.rows,this.fields,this.value),'text/csv;charset=utf-8');}
+ exportCalendar(batch:Row){try{downloadFile(`batch-${batch.id}.ics`,makeBatchCalendar(batch,this.label(batch['course']),this.label(batch['trainer'])),'text/calendar;charset=utf-8');}catch(e){this.error=e instanceof Error?e.message:'Could not export this schedule.';}}
+}
+
+

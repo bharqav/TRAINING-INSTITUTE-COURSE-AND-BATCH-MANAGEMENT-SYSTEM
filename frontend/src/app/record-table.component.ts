@@ -1,0 +1,6 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core'; import { CommonModule } from '@angular/common'; import { Entity, Field } from './models';
+@Component({selector:'app-record-table',standalone:true,imports:[CommonModule],template:`<div class="table-wrap"><table><thead><tr><th *ngFor="let f of fields.slice(0,5)">{{f.label}}</th><th *ngIf="resource==='batches'">Capacity</th><th>Actions</th></tr></thead><tbody><tr *ngFor="let row of rows"><td *ngFor="let f of fields.slice(0,5)">{{display(row,f)}}</td><td *ngIf="resource==='batches'">{{occupied(row)}} / {{row['capacity']}}</td><td class="actions"><button (click)="view.emit(row)">View</button><button (click)="edit.emit(row)">Edit</button><button (click)="remove.emit(row)">Delete</button></td></tr></tbody></table><div class="empty" *ngIf="!rows.length && !loading">No records found. Add one to get started.</div><div class="empty" *ngIf="loading">Loading records…</div></div>`,styleUrls:['./app.css','./refinement.css']})
+export class RecordTableComponent {
+ @Input() rows:Entity[]=[]; @Input() fields:Field[]=[]; @Input() resource=''; @Input() loading=false; @Input() display:(row:Entity,field:Field)=>any=()=>''; @Input() occupied:(row:Entity)=>number=()=>0;
+ @Output() view=new EventEmitter<Entity>(); @Output() edit=new EventEmitter<Entity>(); @Output() remove=new EventEmitter<Entity>();
+}
