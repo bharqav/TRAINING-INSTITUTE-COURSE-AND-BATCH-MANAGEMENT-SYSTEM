@@ -63,35 +63,46 @@ We express our sincere gratitude to BMS College of Engineering and the Departmen
 
 The Training Institute Course and Batch Management System is a web-based application intended to streamline the administrative activities of a training institute. Training institutes need to coordinate courses, trainers, students, batches, enrolments and attendance. Managing these activities through spreadsheets or disconnected records can make it difficult to maintain consistent information, monitor batch capacity, allocate trainers and track enrolment status.\par
 
-The proposed application provides a centralized platform for maintaining course, trainer and student records; scheduling batches; assigning trainers; enrolling students; viewing batch rosters; and recording attendance. The system is organized around five persistent entities: Course, Trainer, Student, Batch and Enrolment. The application is designed to validate enrolment capacity and prevent duplicate active enrolments.\par
+The application provides a centralized platform for maintaining course, trainer and student records; scheduling batches; assigning trainers; enrolling students; viewing batch rosters; and recording attendance. The system is organized around five persistent entities: Course, Trainer, Student, Batch and Enrolment. The application is designed to validate enrolment capacity and prevent duplicate active enrolments.\par
 
 The frontend uses Angular. The backend uses Java Spring Boot, with REST controllers, service classes and Spring Data JPA repositories. MySQL is used for persistent data storage. JSON-based REST APIs connect the frontend and backend. Postman is used for API testing, while MySQL Workbench supports database inspection and management.\par
 
 The project focuses on academic administration and classroom batch operations. Online learning content delivery, online examinations, fee-payment gateways and advanced security are outside the stated project scope. The application has been tested through the user interface and API, including successful and rejected operations.\par
 
-Implementation: The application uses Angular 20, Bootstrap and TypeScript in the browser; Java 21 and Spring Boot 3.5.7 in the backend; and MySQL 8.4.9 for persistent storage.\par
+Implementation: Angular 20, Bootstrap and TypeScript provide the frontend; Java 21 and Spring Boot 3.5.7 provide the API; and MySQL stores data. Additional features include filtered CSV export and batch calendar downloads.\par
 
 \tableofcontents\clearpage
+
+\chapter*{List of Figures}\addcontentsline{toc}{chapter}{List of Figures}
+\begin{itemize}
+\item Figure 3.1 -- Application architecture
+\item Figure 3.2 -- Hosted deployment
+\item Figure 3.3 -- User operations
+\item Figure 4.1 -- Entity relationships and attributes
+\item Figure 5.1 -- Enrolment request flow
+\item Figures 11.2--11.10 -- Dashboard, CRUD, API, database, roster and validation evidence
+\item Appendix B -- CSV export and calendar download evidence
+\end{itemize}
 
 \clearpage\pagenumbering{arabic}
 
 \chapter{Introduction}
 
-\needspace{18\baselineskip}\section{Background}
+\needspace{9\baselineskip}\section{Background}
 
 Training institutes conduct multiple courses for groups of students, often across different schedules and batches. Each batch is associated with a course, a trainer, a start date, an end date, a delivery mode and a maximum capacity. Students may enrol in more than one batch over time. Institute staff therefore need to maintain relationships between several kinds of operational information.\par
 
 When records are maintained in separate spreadsheets or manually, updates can become inconsistent. For example, a batch may appear to have available seats in one record while another record indicates that it is full. Trainer allocations and student enrolment statuses may also be difficult to reconcile. A centralized application can provide a common source of structured information.\par
 
-\needspace{18\baselineskip}\section{Problem Statement}
+\needspace{9\baselineskip}\section{Problem Statement}
 
 Training institutes coordinate courses, trainers, batches, student enrolments and attendance across spreadsheets and disconnected records. This makes it difficult to identify batch capacity, trainer workload, enrolment status and attendance trends. A centralized system is required to maintain these records, support the batch lifecycle and apply consistent validation rules.\par
 
-\needspace{18\baselineskip}\section{Proposed Solution}
+\needspace{9\baselineskip}\section{Implemented Solution}
 
-The project proposes an institute operations portal that maintains courses, trainers, students, batches and enrolments in a relational database. Staff can manage master records, schedule batches, allocate trainers, enrol students, inspect batch rosters and record attendance. The system will apply validation rules such as batch-capacity checks and duplicate active-enrolment prevention.\par
+The project implements an institute operations portal that maintains courses, trainers, students, batches and enrolments in a relational database. Staff can manage master records, schedule batches, allocate trainers, enrol students, inspect batch rosters and record attendance. The system applies validation rules such as batch-capacity checks and duplicate active-enrolment prevention.\par
 
-\needspace{18\baselineskip}\section{Objectives}
+\needspace{9\baselineskip}\section{Objectives}
 
 \begin{itemize}
 
@@ -117,9 +128,9 @@ The project proposes an institute operations portal that maintains courses, trai
 
 \end{itemize}
 
-\needspace{18\baselineskip}\section{Scope}
+\needspace{9\baselineskip}\section{Scope}
 
-\needspace{18\baselineskip}\subsection{Included Scope}
+\needspace{9\baselineskip}\subsection{Included Scope}
 
 \begin{itemize}
 
@@ -141,7 +152,7 @@ The project proposes an institute operations portal that maintains courses, trai
 
 \end{itemize}
 
-\needspace{18\baselineskip}\subsection{Excluded Scope}
+\needspace{9\baselineskip}\subsection{Excluded Scope}
 
 \begin{itemize}
 
@@ -157,7 +168,7 @@ The project proposes an institute operations portal that maintains courses, trai
 
 \end{itemize}
 
-\needspace{18\baselineskip}\section{Intended Users}
+\needspace{9\baselineskip}\section{Intended Users}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -175,7 +186,7 @@ Students (represented in records) & Student details and enrolment information ar
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Assumptions and Dependencies}
+\needspace{9\baselineskip}\section{Assumptions and Dependencies}
 
 \begin{itemize}
 
@@ -193,13 +204,13 @@ Students (represented in records) & Student details and enrolment information ar
 
 \end{itemize}
 
-\needspace{18\baselineskip}\section{Expected Outcome}
+\needspace{9\baselineskip}\section{Project Outcome}
 
 The completed Angular application persists valid data in MySQL through Spring Boot REST APIs. Successful and rejected operations were verified using API tests and the user interface.\par
 
 \chapter{Requirements Analysis}
 
-\needspace{18\baselineskip}\section{Functional Requirements}
+\needspace{9\baselineskip}\section{Functional Requirements}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -237,7 +248,7 @@ FR-14 & The system shall prevent deletion of records where dependent enrolments 
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Non-Functional Requirements}
+\needspace{9\baselineskip}\section{Non-Functional Requirements}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -263,7 +274,7 @@ Responsiveness & The interface should adapt to common desktop and mobile viewpor
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{User-Level Operations}
+\needspace{9\baselineskip}\section{User-Level Operations}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -279,7 +290,7 @@ Trainer & View assigned batch and roster; record attendance if this permission/\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Constraints}
+\needspace{9\baselineskip}\section{Constraints}
 
 \begin{itemize}
 
@@ -297,7 +308,7 @@ Trainer & View assigned batch and roster; record attendance if this permission/\
 
 \chapter{System Design And Architecture}
 
-\needspace{18\baselineskip}\section{Architectural Overview}
+\needspace{9\baselineskip}\section{Architectural Overview}
 
 The system is designed using a three-tier architecture. Each tier has a distinct responsibility and communicates with the adjacent tier through defined interfaces.\par
 
@@ -315,32 +326,15 @@ Data tier & MySQL with Spring Data JPA & Relational storage, primary/\allowbreak
 
 \bottomrule\end{longtable}
 
-\needspace{26\baselineskip}\section{Logical Architecture Diagram}
+\section{System Architecture}
+\begin{center}\includegraphics[width=\linewidth]{assets/architecture.pdf}\\ Figure 3.1: Application architecture\end{center}
+\begin{center}\includegraphics[width=.86\linewidth]{assets/deployment.pdf}\\ Figure 3.2: Hosted deployment\end{center}
+The browser uses Vercel for the Angular frontend. The \texttt{/api/*} rewrite forwards requests to Render over HTTPS; the Java service connects to Filess MySQL over JDBC using TLS. The hosted demonstration has no authentication and must use fictional data only. Free hosting can take over a minute to wake after inactivity.\par
+\section{User Operations}
+\begin{center}\includegraphics[width=.9\linewidth]{assets/use-cases.pdf}\\ Figure 3.3: User operations\end{center}
+The staff labels describe typical activities; separate authenticated roles and permissions are not implemented.
 
-\needspace{21\baselineskip}
-\begin{Verbatim}[breaklines,fontsize=\small]
-USER (Coordinator / Admissions / Trainer)
-                                  |
-                                  v
-                    ANGULAR PRESENTATION LAYER
-          Dashboard | Master Data | Batches | Enrolments
-          Components | Router | Forms | HttpClient Services
-                                  |
-                         JSON over HTTP
-                                  |
-                                  v
-                    SPRING BOOT APPLICATION LAYER
-              REST Controllers  ->  Service Classes
-                                      |
-                                      v
-                               Spring Data JPA
-                                      |
-                                      v
-                         MYSQL DATABASE (InnoDB)
-            Course | Trainer | Student | Batch | Enrolment
-\end{Verbatim}
-
-\needspace{18\baselineskip}\section{Request Processing Flow}
+\needspace{9\baselineskip}\section{Request Processing Flow}
 
 \begin{enumerate}
 
@@ -362,7 +356,7 @@ USER (Coordinator / Admissions / Trainer)
 
 \end{enumerate}
 
-\needspace{18\baselineskip}\section{Main Application Pages}
+\needspace{9\baselineskip}\section{Main Application Pages}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -388,7 +382,7 @@ Attendance overview & Display or record attendance information as supported by t
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Navigation Design}
+\needspace{9\baselineskip}\section{Navigation Design}
 
 Angular Router manages the dashboard and the courses, trainers, students, batches and enrolments paths. A reusable navigation component provides access to the principal modules.\par
 
@@ -396,11 +390,11 @@ The architecture is shown above; implementation screenshots and verified results
 
 \chapter{Database Design}
 
-\needspace{18\baselineskip}\section{Database Overview}
+\needspace{9\baselineskip}\section{Database Overview}
 
 The database is designed around five main entities: Course, Trainer, Student, Batch and Enrolment. MySQL InnoDB is specified to support relational constraints and referential integrity. Primary keys identify individual records, while foreign keys represent relationships between batches, courses, trainers, students and enrolments.\par
 
-\needspace{18\baselineskip}\section{Entity Descriptions}
+\needspace{9\baselineskip}\section{Entity Descriptions}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.190\textwidth}>{\raggedright\arraybackslash}p{0.290\textwidth}>{\raggedright\arraybackslash}p{0.430\textwidth}}\toprule
 
@@ -420,9 +414,9 @@ Enrolment & Associates a student with a batch and stores enrolment/\allowbreak{}
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Proposed Table Dictionary}
+\needspace{9\baselineskip}\section{Implemented Database Schema}
 
-\needspace{18\baselineskip}\subsection{Course Table}
+\needspace{9\baselineskip}\subsection{Course Table}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}}\toprule
 
@@ -448,7 +442,7 @@ active & BOOLEAN & NOT NULL & Whether course is active \\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\subsection{Trainer Table}
+\needspace{9\baselineskip}\subsection{Trainer Table}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}}\toprule
 
@@ -472,7 +466,7 @@ active & BOOLEAN & NOT NULL & Whether trainer is active \\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\subsection{Student Table}
+\needspace{9\baselineskip}\subsection{Student Table}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}}\toprule
 
@@ -498,7 +492,7 @@ status & VARCHAR(255) & NOT NULL & Student status \\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\subsection{Batch Table}
+\needspace{9\baselineskip}\subsection{Batch Table}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}}\toprule
 
@@ -526,7 +520,7 @@ status & VARCHAR(255) & NOT NULL & Batch status \\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\subsection{Enrolment Table}
+\needspace{9\baselineskip}\subsection{Enrolment Table}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}}\toprule
 
@@ -552,7 +546,7 @@ attendance & TEXT & Optional JSON array & Daily Present /\allowbreak{} Absent re
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Entity Relationships}
+\needspace{9\baselineskip}\section{Entity Relationships}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.190\textwidth}>{\raggedright\arraybackslash}p{0.290\textwidth}>{\raggedright\arraybackslash}p{0.430\textwidth}}\toprule
 
@@ -572,26 +566,11 @@ Student -- Batch & Many-to-many through Enrolment & A student can enrol in multi
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{ER Diagram (Textual Representation)}
+\section{Entity Relationship Diagram}
+\begin{center}\includegraphics[width=\linewidth]{assets/entity-relationships.pdf}\\ Figure 4.1: Entity relationships and attributes\end{center}
+Each course and trainer can have multiple batches; each batch and student can have multiple enrolments. PK, FK and UQ denote primary key, foreign key and unique business identifier. The diagram reflects the entity classes and supplied MySQL schema.
 
-\needspace{15\baselineskip}
-\begin{Verbatim}[breaklines,fontsize=\small]
-COURSE (1) --------< (M) BATCH (1) --------< (M) ENROLMENT (M) >-------- (1) STUDENT
-                              ^
-                              |
-                             (M)
-                              |
-                           TRAINER (1)
-
-Interpretation:
-- One COURSE can be associated with many BATCH records.
-- One TRAINER can be assigned to many BATCH records.
-- One BATCH can have many ENROLMENT records.
-- One STUDENT can have many ENROLMENT records.
-- ENROLMENT links STUDENT and BATCH.
-\end{Verbatim}
-
-\needspace{18\baselineskip}\section{Database Constraints and Integrity}
+\needspace{9\baselineskip}\section{Database Constraints and Integrity}
 
 \begin{itemize}
 
@@ -615,53 +594,51 @@ Interpretation:
 
 \end{itemize}
 
-\needspace{18\baselineskip}\section{Referential Actions}
+\needspace{9\baselineskip}\section{Referential Actions}
 
 Service-level checks reject deletion of referenced courses, trainers, students and batches. Status changes support deactivation, cancellation or withdrawal while retaining historical records.\par
 
-\needspace{18\baselineskip}\section{Data Dictionary Notes}
-
-The SQL types and optional uniqueness recommendations in this chapter are a proposed implementation-level data dictionary based on the fields in the project brief. Confirm actual column names, lengths, nullability, enum/string choices and constraints against the team's final MySQL schema.\par
+The dictionary was checked against the five JPA entity classes and the supplied \texttt{database/schema.sql}. MySQL Workbench evidence of the five tables and relationships is included in Chapter 11.
 
 \chapter{Functional Module Design}
 
-\needspace{18\baselineskip}\section{Course Management}
+\needspace{9\baselineskip}\section{Course Management}
 
 The Course module maintains the catalogue of courses offered by the institute. Each course has a unique course code and stores its title, category, duration, fee, description and active state.\par
 
-Expected operations: Create a course; view course list and details; search by code/title; update course information; deactivate or delete only when permitted.\par
+Operations: Create a course; view course list and details; search by code/title; update course information; deactivate or delete only when permitted.\par
 
-\needspace{18\baselineskip}\section{Trainer Management}
+\needspace{9\baselineskip}\section{Trainer Management}
 
 The Trainer module maintains trainer profile information, including trainer code, name, contact details, expertise and active state.\par
 
-Expected operations: Create trainer; view and search trainers; update profile; deactivate or delete only when no dependent batch assignment prevents deletion.\par
+Operations: Create trainer; view and search trainers; update profile; deactivate or delete only when no dependent batch assignment prevents deletion.\par
 
-\needspace{18\baselineskip}\section{Student Management}
+\needspace{9\baselineskip}\section{Student Management}
 
 The Student module stores student identity, contact details, qualification, registration date and status.\par
 
-Expected operations: Register student; view/search student records; update details; manage status; retain historical enrolment relationships.\par
+Operations: Register student; view/search student records; update details; manage status; retain historical enrolment relationships.\par
 
-\needspace{18\baselineskip}\section{Batch Management}
+\needspace{9\baselineskip}\section{Batch Management}
 
 The Batch module schedules an offering of a course and assigns a trainer. It stores the schedule, delivery mode, capacity and status.\par
 
-Expected operations: Create batch by selecting course and trainer; validate date range and positive capacity; view batch summary; update schedule or trainer; cancel or deactivate where appropriate.\par
+Operations: Create batch by selecting course and trainer; validate date range and positive capacity; view batch summary; update schedule or trainer; cancel or deactivate where appropriate.\par
 
-\needspace{18\baselineskip}\section{Enrolment Management}
+\needspace{9\baselineskip}\section{Enrolment Management}
 
 The Enrolment module links a student to a batch and records enrolment date, status, attendance percentage and remarks.\par
 
-Expected operations: Create enrolment; check capacity; check duplicate active enrolment; set Enrolled or Waitlisted according to the implemented rule; update status; withdraw enrolment; view roster.\par
+Operations: Create enrolment; check capacity; check duplicate active enrolment; set Enrolled or Waitlisted according to the implemented rule; update status; withdraw enrolment; view roster.\par
 
-\needspace{18\baselineskip}\section{Dashboard}
+\needspace{9\baselineskip}\section{Dashboard}
 
 The dashboard provides a summarized view of operational information returned by backend APIs.\par
 
-Expected operations: Display active course count, running batch count and enrolment counts/statuses. Values should be derived from persisted records rather than hard-coded sample values.\par
+Operations: Display active course count, running batch count and enrolment counts/statuses. Values should be derived from persisted records rather than hard-coded sample values.\par
 
-\needspace{18\baselineskip}\section{Enrolment Workflow}
+\needspace{9\baselineskip}\section{Enrolment Workflow}
 
 \begin{enumerate}
 
@@ -675,7 +652,7 @@ Expected operations: Display active course count, running batch count and enrolm
 
 \item The backend calculates the current capacity usage according to the agreed status-counting rule.
 
-\item If a seat is available, the enrolment may be saved with status Enrolled. If the batch is full, the operation must be rejected or handled as Waitlisted according to the final implemented business rule.
+\item If a seat is available, an Enrolled request is saved. A full batch rejects an Enrolled request; Waitlisted may be selected separately.
 
 \item The batch roster and dashboard counts are refreshed from the backend response.
 
@@ -683,21 +660,30 @@ Expected operations: Display active course count, running batch count and enrolm
 
 A request for Enrolled status is rejected when the batch is full. Waitlisted can be selected separately and does not consume a seat; promotion is not automatic.\par
 
-\needspace{18\baselineskip}\section{Batch Capacity Calculation}
+\needspace{9\baselineskip}\section{Batch Capacity Calculation}
 
 Occupied seats are the number of enrolments with Enrolled status. Waitlisted, Withdrawn and Completed records do not consume a seat. The server enforces capacity and the roster and dashboard display the same count.\par
 
-\needspace{18\baselineskip}\section{Attendance Handling}
+\needspace{9\baselineskip}\section{Attendance Handling}
 
-Daily attendance is stored as a JSON array in each enrolment row, preserving the five-entity limit. Each date is Present or Absent; the server calculates the percentage from the marked days and validates dates against the batch schedule.\par
+Daily attendance is stored as JSON text in each enrolment row, preserving the five-entity limit. Each entry has a date and a Present or Absent status, for example:
+\begin{Verbatim}[breaklines,fontsize=\small]
+[{"date":"2026-12-01","status":"Present"},
+ {"date":"2026-12-02","status":"Absent"}]
+\end{Verbatim}
+The server calculates $100 \times \mathrm{present\ days}/\mathrm{marked\ days}$, rounded to two decimal places; an empty array produces 0. Duplicate or out-of-range dates and invalid statuses are rejected. Marking a date again in the interface replaces that day's entry.\par
+\section{Additional Features}
+The resource search filters the loaded records case-insensitively by their serialized fields. CSV export downloads the filtered rows with column headings and protects against spreadsheet formula prefixes. A batch calendar download creates an all-day \texttt{.ics} event containing its schedule and descriptive details. Browser tests verified the filtered CSV contents and calendar-file contents; an external calendar import was not separately verified.\par
 
+\section{Enrolment Sequence}
+\begin{center}\includegraphics[width=\linewidth]{assets/sequence.pdf}\\ Figure 5.1: Enrolment request flow\end{center}
 \chapter{Frontend Design And Implementation}
 
-\needspace{18\baselineskip}\section{Frontend Technology}
+\needspace{9\baselineskip}\section{Frontend Technology}
 
 The frontend is specified to use Angular. Angular components organize the interface into reusable page and UI units. Angular Router manages navigation, forms capture and validate input, and Angular services centralize communication with the backend using HttpClient.\par
 
-\needspace{18\baselineskip}\section{Component Structure}
+\needspace{9\baselineskip}\section{Component Structure}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -727,7 +713,10 @@ Angular Router & Dashboard and resource route navigation. \\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Angular Services}
+\section{Frontend Component Hierarchy}
+The root component coordinates navigation, loaded resources and actions. Reusable navigation, record-form, record-table, status and confirmation components provide navigation, input and validation, record display and deletion confirmation. The API service supplies resource-based calls. Roster and dashboard counts are calculated from resource responses rather than dedicated API endpoints.\par
+
+\needspace{9\baselineskip}\section{Angular Services}
 
 Angular services should centralize HttpClient calls and expose typed methods for GET, POST, PUT and DELETE operations. Components should call services rather than embedding HTTP logic directly in page code. Services should also provide consistent handling for loading states and API errors.\par
 
@@ -751,15 +740,15 @@ Dashboard & Counts are derived from backend resource responses. \\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Forms and Validation}
+\needspace{9\baselineskip}\section{Forms and Validation}
 
 The application uses template-driven Angular forms with required, length, format, numeric and date validation. Field-level messages help users correct invalid input.\par
 
-\needspace{18\baselineskip}\section{Navigation and Styling}
+\needspace{9\baselineskip}\section{Navigation and Styling}
 
 Angular Router manages page navigation. Custom CSS and Bootstrap support a responsive layout with consistent forms, tables, status indicators and confirmation dialogs.\par
 
-\needspace{18\baselineskip}\section{Frontend Error Handling}
+\needspace{9\baselineskip}\section{Frontend Error Handling}
 
 \begin{itemize}
 
@@ -777,11 +766,11 @@ Angular Router manages page navigation. Custom CSS and Bootstrap support a respo
 
 \chapter{Backend Design And REST API Specification}
 
-\needspace{18\baselineskip}\section{Backend Technology}
+\needspace{9\baselineskip}\section{Backend Technology}
 
 The backend uses Java Spring Boot and exposes JSON-based REST APIs over HTTP. Controllers receive HTTP requests and delegate to service classes. Service classes implement business rules and validations. Spring Data JPA repositories provide persistence operations against the MySQL database.\par
 
-\needspace{18\baselineskip}\section{Layered Backend Structure}
+\needspace{9\baselineskip}\section{Layered Backend Structure}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -797,13 +786,13 @@ Repository & Uses Spring Data JPA to query and persist entity records. \\
 
 Entity /\allowbreak{} Model & Represents persistent database entities and their relationships. \\
 
-DTO (if used) & Defines request and response payloads separately from persistence entities. \\
+Request handling & Jackson converts JSON requests to entity objects; separate DTO classes are not used. \\
 
 Exception handling & Converts validation, not-found and business-rule failures into meaningful JSON error responses. \\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Package Structure}
+\needspace{9\baselineskip}\section{Package Structure}
 
 \needspace{8\baselineskip}
 \begin{Verbatim}[breaklines,fontsize=\small]
@@ -815,7 +804,7 @@ backend/src/main/resources/application.properties
 database/schema.sql and database/sample-data.sql
 \end{Verbatim}
 
-\needspace{18\baselineskip}\section{REST API Resource Summary}
+\needspace{9\baselineskip}\section{REST API Resource Summary}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.190\textwidth}>{\raggedright\arraybackslash}p{0.290\textwidth}>{\raggedright\arraybackslash}p{0.430\textwidth}}\toprule
 
@@ -835,7 +824,7 @@ Enrolments & /\allowbreak{}api/\allowbreak{}enrolments & GET collection; GET by 
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Endpoint Matrix}
+\needspace{9\baselineskip}\section{Endpoint Matrix}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.190\textwidth}>{\raggedright\arraybackslash}p{0.290\textwidth}>{\raggedright\arraybackslash}p{0.430\textwidth}}\toprule
 
@@ -851,7 +840,7 @@ POST /\allowbreak{}api/\allowbreak{}courses & Create course & 201 Created; 400 f
 
 PUT /\allowbreak{}api/\allowbreak{}courses/\allowbreak{}\{id\} & Update course & 200 OK; 400/\allowbreak{}404 as applicable \\
 
-DELETE /\allowbreak{}api/\allowbreak{}courses/\allowbreak{}\{id\} & Delete only when permitted or apply approved status action & 200/\allowbreak{}204; 400 if dependent data blocks deletion \\
+DELETE /\allowbreak{}api/\allowbreak{}courses/\allowbreak{}\{id\} & Delete if unreferenced; use a separate update for status changes & 204 No Content; 400 if dependent data blocks deletion \\
 
 GET /\allowbreak{}api/\allowbreak{}trainers & List trainers & 200 OK \\
 
@@ -861,7 +850,7 @@ POST /\allowbreak{}api/\allowbreak{}trainers & Create trainer & 201 Created; 400
 
 PUT /\allowbreak{}api/\allowbreak{}trainers/\allowbreak{}\{id\} & Update trainer & 200 OK; 400/\allowbreak{}404 as applicable \\
 
-DELETE /\allowbreak{}api/\allowbreak{}trainers/\allowbreak{}\{id\} & Delete only when permitted or apply approved status action & 200/\allowbreak{}204; 400 if dependent data blocks deletion \\
+DELETE /\allowbreak{}api/\allowbreak{}trainers/\allowbreak{}\{id\} & Delete if unreferenced; use a separate update for status changes & 204 No Content; 400 if dependent data blocks deletion \\
 
 GET /\allowbreak{}api/\allowbreak{}students & List students & 200 OK \\
 
@@ -871,17 +860,17 @@ POST /\allowbreak{}api/\allowbreak{}students & Create student & 201 Created; 400
 
 PUT /\allowbreak{}api/\allowbreak{}students/\allowbreak{}\{id\} & Update student & 200 OK; 400/\allowbreak{}404 as applicable \\
 
-DELETE /\allowbreak{}api/\allowbreak{}students/\allowbreak{}\{id\} & Delete only when permitted or apply approved status action & 200/\allowbreak{}204; 400 if dependent data blocks deletion \\
+DELETE /\allowbreak{}api/\allowbreak{}students/\allowbreak{}\{id\} & Delete if unreferenced; use a separate update for status changes & 204 No Content; 400 if dependent data blocks deletion \\
 
 GET /\allowbreak{}api/\allowbreak{}batches & List batches & 200 OK \\
 
-GET /\allowbreak{}api/\allowbreak{}batches/\allowbreak{}\{id\} & Retrieve one batche & 200 OK; 404 if not found \\
+GET /\allowbreak{}api/\allowbreak{}batches/\allowbreak{}\{id\} & Retrieve one batch & 200 OK; 404 if not found \\
 
-POST /\allowbreak{}api/\allowbreak{}batches & Create batche & 201 Created; 400 for invalid data \\
+POST /\allowbreak{}api/\allowbreak{}batches & Create batch & 201 Created; 400 for invalid data \\
 
-PUT /\allowbreak{}api/\allowbreak{}batches/\allowbreak{}\{id\} & Update batche & 200 OK; 400/\allowbreak{}404 as applicable \\
+PUT /\allowbreak{}api/\allowbreak{}batches/\allowbreak{}\{id\} & Update batch & 200 OK; 400/\allowbreak{}404 as applicable \\
 
-DELETE /\allowbreak{}api/\allowbreak{}batches/\allowbreak{}\{id\} & Delete only when permitted or apply approved status action & 200/\allowbreak{}204; 400 if dependent data blocks deletion \\
+DELETE /\allowbreak{}api/\allowbreak{}batches/\allowbreak{}\{id\} & Delete if unreferenced; use a separate update for status changes & 204 No Content; 400 if dependent data blocks deletion \\
 
 GET /\allowbreak{}api/\allowbreak{}enrolments & List enrolments & 200 OK \\
 
@@ -891,11 +880,14 @@ POST /\allowbreak{}api/\allowbreak{}enrolments & Create enrolment & 201 Created;
 
 PUT /\allowbreak{}api/\allowbreak{}enrolments/\allowbreak{}\{id\} & Update enrolment & 200 OK; 400/\allowbreak{}404 as applicable \\
 
-DELETE /\allowbreak{}api/\allowbreak{}enrolments/\allowbreak{}\{id\} & Delete only when permitted or apply approved status action & 200/\allowbreak{}204; 400 if dependent data blocks deletion \\
+DELETE /\allowbreak{}api/\allowbreak{}enrolments/\allowbreak{}\{id\} & Delete if unreferenced; use a separate update for status changes & 204 No Content; 400 if dependent data blocks deletion \\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{HTTP Status Code Guidance}
+\section{Request and Response Behavior}
+The controller exposes the five standard methods for each resource. A successful creation returns 201 with the saved entity; a successful update returns 200 with the updated entity; a permitted deletion returns 204 with no body. A missing record returns 404. Validation or relationship failures return 400 with an \texttt{error} field. Referenced courses, trainers, students and batches cannot be deleted; enrolments may be deleted. Status changes use PUT and are separate from DELETE.\par
+
+\needspace{9\baselineskip}\section{HTTP Status Code Guidance}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -919,11 +911,11 @@ DELETE /\allowbreak{}api/\allowbreak{}enrolments/\allowbreak{}\{id\} & Delete on
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Example JSON Payloads (Illustrative)}
+\needspace{9\baselineskip}\section{Example JSON Payloads (Illustrative)}
 
 These examples use the actual JSON request shape accepted by the API. Replace IDs with records present in your database.\par
 
-\needspace{18\baselineskip}\subsection{Course create request}
+\needspace{9\baselineskip}\subsection{Course create request}
 
 \needspace{11\baselineskip}
 \begin{Verbatim}[breaklines,fontsize=\small]
@@ -938,7 +930,7 @@ These examples use the actual JSON request shape accepted by the API. Replace ID
 }
 \end{Verbatim}
 
-\needspace{18\baselineskip}\subsection{Batch create request}
+\needspace{9\baselineskip}\subsection{Batch create request}
 
 \needspace{12\baselineskip}
 \begin{Verbatim}[breaklines,fontsize=\small]
@@ -954,7 +946,7 @@ These examples use the actual JSON request shape accepted by the API. Replace ID
 }
 \end{Verbatim}
 
-\needspace{18\baselineskip}\subsection{Enrolment create request}
+\needspace{9\baselineskip}\subsection{Enrolment create request}
 
 \needspace{10\baselineskip}
 \begin{Verbatim}[breaklines,fontsize=\small]
@@ -968,7 +960,26 @@ These examples use the actual JSON request shape accepted by the API. Replace ID
 }
 \end{Verbatim}
 
-\needspace{18\baselineskip}\section{API Error Response (Illustrative)}
+\subsection{Trainer and student create requests}
+The following illustrative requests omit generated identifiers. Both resources return the created entity with HTTP 201.\par
+\begin{Verbatim}[breaklines,fontsize=\small]
+POST /api/trainers
+{"trainerCode":"T-101","fullName":"Example Trainer",
+ "email":"trainer@example.com","phone":"9876543210",
+ "expertise":"Java","active":true}
+
+POST /api/students
+{"studentCode":"S-101","fullName":"Example Student",
+ "email":"student@example.com","phone":"9876543210",
+ "registrationDate":"2026-01-01","status":"Active"}
+\end{Verbatim}
+\subsection{Attendance update}
+PUT uses the complete enrolment representation, including its student and batch references. The attendance field is a JSON array encoded as a string; the server calculates \texttt{attendancePercentage}. For example, a request based on a retrieved enrolment may contain:\par
+\begin{Verbatim}[breaklines,fontsize=\small]
+"attendance": "[{\"date\":\"2026-12-01\",\"status\":\"Present\"}]"
+\end{Verbatim}
+
+\needspace{9\baselineskip}\section{API Error Response (Illustrative)}
 
 \needspace{6\baselineskip}
 \begin{Verbatim}[breaklines,fontsize=\small]
@@ -982,7 +993,7 @@ These routes, request shapes and response examples reflect the implemented API. 
 
 \chapter{Validation And Business Rules}
 
-\needspace{18\baselineskip}\section{General Data Validation}
+\needspace{9\baselineskip}\section{General Data Validation}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -992,11 +1003,11 @@ These routes, request shapes and response examples reflect the implemented API. 
 
 Codes & Course, trainer, student and batch business codes should be present and unique. \\
 
-Names and titles & Mandatory names/\allowbreak{}titles should not be blank and should respect configured maximum lengths. \\
+Names and titles & Mandatory names/\allowbreak{}titles must not be blank; database columns have defined lengths. \\
 
-Email & If required, validate email format and enforce uniqueness if the schema defines it. \\
+Email & Trainer and student email addresses are required and validated for format; uniqueness is not enforced. \\
 
-Phone & If provided, validate according to the accepted phone-number format. \\
+Phone & Trainer and student phone numbers are required and validated against the accepted pattern. \\
 
 Duration & Course duration should be a positive number of hours. \\
 
@@ -1006,13 +1017,13 @@ Dates & Batch end date should not be earlier than the start date. \\
 
 Capacity & Batch capacity should be a positive integer. \\
 
-Attendance & Attendance percentage, if supplied, should be within 0 to 100. \\
+Attendance & The server calculates the attendance percentage from validated daily records. \\
 
 Foreign keys & A selected course, trainer, student or batch must exist and satisfy eligibility rules. \\
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Core Business Rules}
+\needspace{9\baselineskip}\section{Core Business Rules}
 
 \begin{itemize}
 
@@ -1034,17 +1045,28 @@ Foreign keys & A selected course, trainer, student or batch must exist and satis
 
 \end{itemize}
 
-\needspace{18\baselineskip}\section{Validation Responsibility}
+\needspace{9\baselineskip}\section{Validation Responsibility}
 
 Client-side validation improves usability but is not sufficient to protect the database. The backend service layer must repeat all important validations because API requests can be sent without using the Angular interface. Database constraints should provide an additional layer of integrity for uniqueness and relationships.\par
 
-\needspace{18\baselineskip}\section{Transaction Considerations}
+\section{Status and Eligibility Rules}
+Enrolled and Waitlisted are active for duplicate detection; only Enrolled consumes capacity. A Waitlisted record can be updated to Enrolled if the eligibility and capacity checks pass. A Withdrawn record does not block a new active enrolment. Completed records can be updated, subject to the same validation. An Enrolled request requires an active student and a batch that is neither Cancelled nor Completed; this eligibility check is not applied to Waitlisted requests. The service rejects a capacity reduction below the number already Enrolled and requires an active course and trainer when creating or updating a batch. There is no automatic waitlist promotion.\par
+\needspace{9\baselineskip}\section{Transaction Considerations}
 
-Enrolment creation and updates run in transactions. The service takes a pessimistic write lock on the batch before checking capacity and duplicate active enrolments.\par
+Enrolment creation and updates run in transactions. The service takes a pessimistic write lock on the batch before checking capacity and duplicate active enrolments. Locking reads of matching enrolments ensure that the checks see committed records rather than an earlier MySQL repeatable-read snapshot. Batch updates also lock the batch before checking whether capacity can be reduced. For a batch with one remaining seat, this serializes competing requests so that the second check can observe the first committed enrolment.\par
+\begin{Verbatim}[breaklines,fontsize=\small]
+em.lock(e.batch, LockModeType.PESSIMISTIC_WRITE);
+// lockedEnrolmentCount executes a PESSIMISTIC_WRITE query
+if (lockedEnrolmentCount(
+    "select e from Enrolment e where e.batch.id=?1 " +
+    "and e.status='Enrolled' and e.id<>?2",
+    e.batch.id, id == null ? -1L : id) >= e.batch.capacity)
+    throw new IllegalArgumentException("Batch is full");
+\end{Verbatim}
 
 \chapter{Testing Strategy And Test Cases}
 
-\needspace{18\baselineskip}\section{Testing Objectives}
+\needspace{9\baselineskip}\section{Testing Objectives}
 
 \begin{itemize}
 
@@ -1064,7 +1086,7 @@ Enrolment creation and updates run in transactions. The service takes a pessimis
 
 \end{itemize}
 
-\needspace{18\baselineskip}\section{Testing Types}
+\needspace{9\baselineskip}\section{Testing Types}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -1086,7 +1108,7 @@ Workflow testing & Checks end-to-end course, trainer, student, batch and enrolme
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{Project-Specific Test Scenarios}
+\needspace{9\baselineskip}\section{Project-Specific Test Scenarios}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}}\toprule
 
@@ -1098,7 +1120,7 @@ TC-01 & Create course, trainer and student; then schedule a batch. & All valid r
 
 TC-02 & Enrol a student into a batch with available capacity. & Enrolment is saved and appears in the batch roster. & Pass: enrolment and roster were verified in the earlier MySQL workflow. \\
 
-TC-03 & Attempt enrolment into a full batch. & Request is rejected or waitlisted according to the approved business rule; no capacity overrun occurs. & Pass: full batch rejected the additional enrolment. \\
+TC-03 & Attempt enrolment into a full batch. & An Enrolled request is rejected when no capacity remains. & Pass: full batch rejected the additional enrolment. \\
 
 TC-04 & Attempt a duplicate active enrolment for the same student and batch. & Duplicate active enrolment is prevented. & Pass: duplicate active enrolment rejected in backend integration test (H2). \\
 
@@ -1106,7 +1128,7 @@ TC-05 & Update batch dates and assigned trainer. & Updated values persist and ap
 
 TC-06 & Withdraw an enrolment. & Enrolment status changes to Withdrawn and active capacity count is reduced if defined by the rule. & Pass: withdrawal reduced the occupied seat count. \\
 
-TC-07 & Delete a course or trainer that has dependent batch/\allowbreak{}enrolment records. & Deletion is blocked or status-based deactivation is applied. & Pass: referenced batch deletion rejected by the API. \\
+TC-07 & Delete a batch that has dependent enrolment records. & Deletion is blocked or status-based deactivation is applied. & Pass: referenced batch deletion rejected by the API. \\
 
 TC-08 & Submit a form with mandatory fields missing. & Validation message is displayed and invalid data is not persisted. & Pass: client field messages and server rejection verified. \\
 
@@ -1116,7 +1138,28 @@ TC-10 & Call GET, POST, PUT and permitted DELETE/\allowbreak{}status operations 
 
 \bottomrule\end{longtable}
 
-\needspace{18\baselineskip}\section{CRUD Test Results}
+\section{Additional Review Tests}
+The live checks on 7 December 2026 used isolated fictional records through the Vercel route and Filess MySQL. A first concurrency run exposed an overbooking defect; after the locking-read correction, the retest accepted one of two simultaneous requests and rejected the other. All records created for these runs were deleted. The following table distinguishes verified checks from checks not independently run for this review.\par
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}}\toprule
+\textbf{ID} & \textbf{Scenario} & \textbf{Recorded result} \\
+\midrule
+TC-11 & Batch end date before start date & Pass: live API rejected \\
+TC-12 & Negative course fee and duration & Pass: live API rejected \\
+TC-13 & Duplicate course business code & Pass: live API rejected \\
+TC-14 & Waitlisted enrolment does not consume capacity & Rule inspected; not separately tested in this review \\
+TC-15 & Concurrent requests for the last seat & Pass after fix: one 201, one 400 \\
+TC-16 & Reduce capacity below occupied seats & Rule inspected; not separately tested in this review \\
+TC-17 & One present and one absent attendance day & Pass: live API returned 50\% \\
+TC-18 & Attendance date outside the batch schedule & Pass: live API rejected \\
+TC-19 & Filtered CSV export & Pass: earlier browser test \\
+TC-20 & Calendar file generation and import & File contents passed earlier browser test; external import not verified \\
+TC-21 & Retrieve a nonexistent record & Pass: live API returned 404 \\
+TC-22 & Assign inactive course or trainer & Rule inspected; not separately tested in this review \\
+TC-23 & Invalid direct API request & Pass: live API rejected invalid values \\
+TC-24 & Deployed frontend-to-backend integration & Pass: browser loaded and API checks passed through Vercel \\
+\bottomrule\end{longtable}
+
+\needspace{9\baselineskip}\section{CRUD Test Results}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}}\toprule
 
@@ -1140,7 +1183,7 @@ Business rule & Execute a project-specific rule such as full-batch enrolment. & 
 
 This chapter describes the local setup and execution environment used for the project.\par
 
-\needspace{18\baselineskip}\section{Prerequisites}
+\needspace{9\baselineskip}\section{Prerequisites}
 
 \begin{itemize}
 
@@ -1162,7 +1205,7 @@ This chapter describes the local setup and execution environment used for the pr
 
 \end{itemize}
 
-\needspace{18\baselineskip}\section{Database Setup}
+\needspace{9\baselineskip}\section{Database Setup}
 
 \begin{enumerate}
 
@@ -1178,7 +1221,7 @@ This chapter describes the local setup and execution environment used for the pr
 
 \end{enumerate}
 
-\needspace{18\baselineskip}\section{Backend Setup}
+\needspace{9\baselineskip}\section{Backend Setup}
 
 \begin{enumerate}
 
@@ -1194,7 +1237,7 @@ This chapter describes the local setup and execution environment used for the pr
 
 \end{enumerate}
 
-\needspace{18\baselineskip}\section{Frontend Setup}
+\needspace{9\baselineskip}\section{Frontend Setup}
 
 \begin{enumerate}
 
@@ -1210,11 +1253,23 @@ This chapter describes the local setup and execution environment used for the pr
 
 \end{enumerate}
 
-\needspace{18\baselineskip}\section{Configuration and Secret Management}
+\section{Local Execution Commands}
+After creating the database with \texttt{database/schema.sql}, configure \texttt{DB\_URL}, \texttt{DB\_USER} and \texttt{DB\_PASSWORD} locally. From the project root, use separate terminals for the backend and frontend:\par
+\begin{Verbatim}[breaklines,fontsize=\small]
+cd backend
+mvn spring-boot:run
 
-Database passwords, tokens and other secrets must not be committed to GitHub. Use local environment variables or an untracked configuration file. Provide a safe example configuration with placeholder values in the repository documentation.\par
+cd frontend
+npm ci
+npm start
+\end{Verbatim}
+The development proxy forwards API requests to the local backend.\par
 
-\needspace{18\baselineskip}\section{Execution Details to Complete}
+\needspace{9\baselineskip}\section{Configuration and Secret Management}
+
+The backend reads database connection values from environment variables. Render stores the hosted values privately; credentials are not included in the source or report. Local setup uses environment variables as described in the repository README.\par
+
+\needspace{9\baselineskip}\section{Execution Environment}
 
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
@@ -1242,21 +1297,20 @@ Database name & training\_\allowbreak{}institute \\
 
 \bottomrule\end{longtable}
 
+\section{Hosted Deployment Procedure}
+The repository is connected to Vercel with the frontend directory as its project root. Its configuration builds Angular and forwards \texttt{/api/*} to the Render service. Render builds the backend Dockerfile from the backend directory and receives the JDBC URL, database user and password through private environment variables. Filess provides the MySQL database. The service reads its port from \texttt{PORT}; JPA updates the schema at startup. No database password is included in the repository or report. The deployment is an unauthenticated academic demonstration; shared records are public and should be fictional.\par
 \chapter{Results, Screenshots And Evidence}
 
 The following screenshots document the interface, API requests and database used during testing.\par
 
-\needspace{10\baselineskip}\subsection*{Figure 11.1 -- Project setup}
-
-Angular and Spring Boot source and configuration files.\par
-
-\begin{center}\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/image1.png}\end{center}
-
-\begin{center}\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/image2.png}\end{center}
-
-\begin{center}\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/image3.png}\end{center}
-
-\begin{center}\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/image4.png}\end{center}
+\section*{Project directory}
+\begin{Verbatim}[breaklines,fontsize=\small]
+backend/       Java Spring Boot source and tests
+frontend/      Angular source, configuration and assets
+database/      MySQL schema and sample data
+docs/          API collection and test evidence
+latex-report/  Report source and diagrams
+\end{Verbatim}
 
 \needspace{10\baselineskip}\subsection*{Figure 11.2 -- Home / Dashboard}
 
@@ -1334,9 +1388,9 @@ Validation messages and full-batch rejection are displayed.\par
 
 \begin{center}\includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{assets/image22.png}\end{center}
 
-\needspace{18\baselineskip}\section{Results Summary}
+\needspace{9\baselineskip}\section{Results Summary}
 
-The browser workflow verified creation, editing, search, validation, batch trainer/date updates, roster, capacity and permitted deletion. Earlier MySQL-backed tests verified full-batch rejection, attendance, withdrawal and persistence across restarts. Postman and Workbench evidence is included below. The production build passes with bundle and component CSS budget warnings.\par
+The browser workflow verified creation, editing, search, validation, batch trainer/date updates, roster, capacity and permitted deletion. Earlier MySQL-backed tests verified full-batch rejection, attendance, withdrawal and persistence across restarts. Postman and Workbench evidence is shown above. The production build passes with bundle and component CSS budget warnings.\par
 
 On 7 December 2026, the deployed application was tested through the Vercel API route connected to the Render Java service and Filess MySQL database. The test created, listed, retrieved, updated and deleted isolated records for all five entities; it also verified invalid input, duplicate enrolments, batch capacity and dependent deletion. Test records were deleted and their absence verified.\par
 
@@ -1348,11 +1402,11 @@ On 7 December 2026, the deployed application was tested through the Vercel API r
 
 Modules completed & Courses, trainers, students, batches, enrolments, roster and attendance \\
 
-Test cases executed & See Chapter 9 and TEST-RESULTS.md \\
+Recorded core scenarios & 10 (TC-01 to TC-10); results are detailed in Chapter 9. \\
 
-Test cases passed & See Chapter 9 and TEST-RESULTS.md \\
+Recorded core results & 10 reported as passed; environments and evidence are identified in Chapter 9. \\
 
-Test cases failed & No failure reported in the final recorded test run \\
+Recorded core failures & 0 in these 10 recorded scenarios; this is not a count of all checks. \\
 
 Known issues & Build-size warnings; authentication and payment processing out of scope \\
 
@@ -1362,7 +1416,7 @@ Final demonstration date & 5--6 December 2026 \\
 
 \chapter{Limitations And Future Enhancements}
 
-\needspace{18\baselineskip}\section{Limitations}
+\needspace{9\baselineskip}\section{Limitations}
 
 \begin{itemize}
 
@@ -1380,7 +1434,7 @@ Final demonstration date & 5--6 December 2026 \\
 
 \end{itemize}
 
-\needspace{18\baselineskip}\section{Possible Future Enhancements}
+\needspace{9\baselineskip}\section{Possible Future Enhancements}
 
 \begin{itemize}
 
@@ -1438,7 +1492,7 @@ The project brings together the required modules, Angular frontend, Spring Boot 
 
 \midrule
 
-Group /\allowbreak{} Team /\allowbreak{} Batch Name & 26AM3SDL1A \\
+
 
 Student Name(s) & Podapati Bhargav; Pesala Durga Sai Pranav; Prateek Bansal; Tanveer Singh Sains \\
 
@@ -1488,3 +1542,5 @@ The CSV export downloads the currently filtered entity list, including field hea
 \begin{center}\includegraphics[width=0.9\textwidth]{assets/rubric-calendar.png}\\[4pt]Batch roster and calendar download\end{center}
 
 \end{document}
+
+

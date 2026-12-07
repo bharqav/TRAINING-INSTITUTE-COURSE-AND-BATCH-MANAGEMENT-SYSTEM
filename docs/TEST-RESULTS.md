@@ -30,3 +30,7 @@ The final create test also verifies that one save sends exactly one POST request
 ## Rubric feature verification — 6 December 2026
 
 The production Angular build and Spring Boot H2 integration test passed. A browser test against the running MySQL-backed application verified direct Angular navigation to courses and batches, a filtered CSV download containing the selected persisted course, rejection of whitespace-only required input, and a calendar download containing the selected persisted batch and its date range. See screenshots `35-csv-export.png`, `36-whitespace-validation.png`, and `37-calendar-export.png`. The Angular build still reports bundle and component CSS budget warnings. The evaluator decides whether the added features satisfy the additional-features criterion.
+
+## Live review retest - 7 December 2026
+
+The initial two-request last-seat test exposed overbooking under MySQL repeatable-read isolation. After changing enrolment checks to locking reads, a simultaneous retest through Vercel accepted one request (201) and rejected the other (400). A two-day attendance update returned 50%; an out-of-range attendance date, invalid batch dates, duplicate course code and negative fee/duration were rejected, and a nonexistent record returned 404. Temporary fictional records were deleted. The H2 Maven workflow test also passed. Test script: `scripts/verify-live-review.cjs`.
