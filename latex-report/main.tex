@@ -52,7 +52,7 @@ PROF. NAYANA N KUMAR\\[10mm]
 
 \chapter*{Declaration}\addcontentsline{toc}{chapter}{Declaration}
 
-We hereby declare that the project entitled “Training Institute Course and Batch Management System” is being developed by us as part of the requirements of JAVA FULL STACK DEVELOPMENT -- 26AM3SDL1A under the guidance of Prof. Nayana N Kumar. The work presented in this report is based on the project requirements and the implementation carried out by our team. All external references, tools and resources used will be acknowledged appropriately.\par
+We hereby declare that the project entitled “Training Institute Course and Batch Management System” was developed by us as part of the requirements of JAVA FULL STACK DEVELOPMENT -- 26AM3SDL1A under the guidance of Prof. Nayana N Kumar. The work presented in this report is based on the project requirements and the implementation carried out by our team. External references are acknowledged in the references section.\par
 
 
 
@@ -68,7 +68,7 @@ The proposed application provides a centralized platform for maintaining course,
 
 The frontend uses Angular. The backend uses Java Spring Boot, with REST controllers, service classes and Spring Data JPA repositories. MySQL is used for persistent data storage. JSON-based REST APIs connect the frontend and backend. Postman is used for API testing, while MySQL Workbench supports database inspection and management.\par
 
-The project focuses on academic administration and classroom batch operations. Online learning content delivery, online examinations, fee-payment gateways and advanced security are outside the stated project scope. The final system is expected to demonstrate an end-to-end workflow and successful as well as rejected operations through the user interface and API testing.\par
+The project focuses on academic administration and classroom batch operations. Online learning content delivery, online examinations, fee-payment gateways and advanced security are outside the stated project scope. The application has been tested through the user interface and API, including successful and rejected operations.\par
 
 Implementation: The application uses Angular 20, Bootstrap and TypeScript in the browser; Java 21 and Spring Boot 3.5.7 in the backend; and MySQL 8.4.9 for persistent storage.\par
 
@@ -196,7 +196,7 @@ Students (represented in records) & Student details and enrolment information ar
 
 \needspace{18\baselineskip}\section{Expected Outcome}
 
-The expected outcome is a working Angular application that persists valid data in MySQL through Spring Boot REST APIs. The team should demonstrate the end-to-end workflow and verify both successful and rejected operations using Postman and the user interface.\par
+The completed Angular application persists valid data in MySQL through Spring Boot REST APIs. Successful and rejected operations were verified using API tests and the user interface.\par
 
 \chapter{Requirements Analysis}
 
@@ -1339,6 +1339,8 @@ Validation messages and full-batch rejection are displayed.\par
 
 The browser workflow verified creation, editing, search, validation, batch trainer/date updates, roster, capacity and permitted deletion. Earlier MySQL-backed tests verified full-batch rejection, attendance, withdrawal and persistence across restarts. Postman and Workbench evidence is included below. The production build passes with bundle and component CSS budget warnings.\par
 
+On 7 December 2026, the deployed application was tested through the Vercel API route connected to the Render Java service and Filess MySQL database. The test created, listed, retrieved, updated and deleted isolated records for all five entities; it also verified invalid input, duplicate enrolments, batch capacity and dependent deletion. Test records were deleted and their absence verified.\par
+
 \needspace{7\baselineskip}\begin{longtable}{>{\raggedright\arraybackslash}p{0.310\textwidth}>{\raggedright\arraybackslash}p{0.620\textwidth}}\toprule
 
 \textbf{Result item} & \textbf{Final value} \\
@@ -1409,7 +1411,7 @@ The Training Institute Course and Batch Management System is designed to provide
 
 The specified architecture uses Angular for the user interface, Java Spring Boot for REST API and business logic processing, Spring Data JPA for persistence operations and MySQL for relational data storage. The principal workflows include maintaining master records, scheduling batches, assigning trainers, enrolling students, checking batch capacity, viewing rosters and recording attendance.\par
 
-The project brings together the required modules, Angular frontend, Spring Boot REST backend and MySQL database to support the administrative workflow of a training institute. The system is intended to demonstrate persistent data storage, business-rule validation and end-to-end operations through the user interface and API.\par
+The project brings together the required modules, Angular frontend, Spring Boot REST backend and MySQL database to support the administrative workflow of a training institute. Tests demonstrated persistent data storage, business-rule validation and operations through the user interface and API.\par
 
 \chapter*{References}\addcontentsline{toc}{chapter}{References}
 
@@ -1452,6 +1454,10 @@ Guide /\allowbreak{} Faculty & Prof. Nayana N Kumar \\
 Submission Date & 8 December 2026 \\
 
 GitHub Repository & \href{https://github.com/bharqav/TRAINING-INSTITUTE-COURSE-AND-BATCH-MANAGEMENT-SYSTEM}{Open the project repository} \\
+
+Live Demonstration & \href{https://training-institute-manager.vercel.app/}{Open the deployed application} \\
+
+Hosted Architecture & Angular on Vercel; Java Spring Boot on Render; MySQL on Filess. The free backend may take over a minute to start after inactivity. \\
 
 
 
